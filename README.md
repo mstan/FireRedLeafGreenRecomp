@@ -46,6 +46,20 @@ per game). Their Gen3 siblings live in
 
 ---
 
+### Viewport sizes
+
+#### FireRed
+
+| Original | Landscape | Portrait |
+| --- | --- | --- |
+| ![Firered — Original](docs/screenshots/firered-normal.png) | ![Firered — Landscape](docs/screenshots/firered-landscape.png) | ![Firered — Portrait](docs/screenshots/firered-portrait.png) |
+
+#### LeafGreen
+
+| Original | Landscape | Portrait |
+| --- | --- | --- |
+| ![Leafgreen — Original](docs/screenshots/leafgreen-normal.png) | ![Leafgreen — Landscape](docs/screenshots/leafgreen-landscape.png) | ![Leafgreen — Portrait](docs/screenshots/leafgreen-portrait.png) |
+
 ## What "static recompilation" means here
 
 The ROM's **ARM7TDMI machine code is statically translated to native C** — every
