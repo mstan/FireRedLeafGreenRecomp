@@ -38,12 +38,8 @@ set(GBARECOMP_ENABLE_MODS ON CACHE BOOL "Build game-owned mod catalog" FORCE)
 add_subdirectory("${GBARECOMP_ROOT}" gbarecomp_build EXCLUDE_FROM_ALL)
 
 # ─────────────────────────────────────────────────────────────────────
-# verify_rom_hash — refuses to launch a game with an unknown ROM. Shared
-# across variants (it takes the ROM path + expected sha1 as arguments).
-# ─────────────────────────────────────────────────────────────────────
-include("${GBARECOMP_ROOT}/cmake/GbaGen3View.cmake")
 
-add_executable(verify_rom_hash tools/verify_rom_hash/main.cpp)
+
 
 # ─────────────────────────────────────────────────────────────────────
 # add_gba_variant(<target> <name> <port> <win_title> <game_name> <sha1>
@@ -61,14 +57,8 @@ endif()
 
 function(add_gba_variant TARGET NAME PORT WIN_TITLE GAME_NAME ROM_SHA1 ROM_CRC32)
     set(VARIANT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/variants/${NAME}")
-    if(EXISTS "${VARIANT_DIR}/generated/recompiled.cpp")
-        message(FATAL_ERROR
-            "${NAME}: stale monolithic generated/recompiled.cpp found. "
-            "Regenerate with the current gba_recompile before building.")
-    endif()
-    file(GLOB VARIANT_GENERATED CONFIGURE_DEPENDS
-        "${VARIANT_DIR}/generated/*.c"
-        "${VARIANT_DIR}/generated/*.cpp")
+    gbarecomp_collect_generated_sources(VARIANT_GENERATED
+        DIRECTORY "${VARIANT_DIR}/generated")
 
     add_executable(${TARGET}
         src/main.cpp
@@ -96,15 +86,7 @@ function(add_gba_variant TARGET NAME PORT WIN_TITLE GAME_NAME ROM_SHA1 ROM_CRC32
         "${GBARECOMP_ROOT}/src/debug"
         src)
 
-    target_link_libraries(${TARGET} PRIVATE
-        # --start-group lets ld re-iterate the gbarecomp static libs to
-        # resolve their mutual references.
-        "-Wl,--start-group"
-        gbarecomp_runtime
-        gbarecomp_debug
-        gbarecomp_gba
-        gbarecomp_armv4t
-        "-Wl,--end-group")
+    gbarecomp_target_runtime(${TARGET})
 
     target_compile_definitions(${TARGET} PRIVATE
         GBARECOMP_DEFAULT_DEBUG_PORT=${PORT}
@@ -139,11 +121,7 @@ function(add_gba_variant TARGET NAME PORT WIN_TITLE GAME_NAME ROM_SHA1 ROM_CRC32
     # scales with function count (Minish Cap's ~44k fit 16 MB; FireRed's
     # 90k overflowed it before main). Also gives headroom for deep
     # recompiled call chains (guest depth -> host C frames).
-    if(MSVC)
-        target_link_options(${TARGET} PRIVATE /STACK:268435456)
-    elseif(MINGW OR WIN32)
-        target_link_options(${TARGET} PRIVATE -Wl,--stack,268435456)
-    endif()
+    gbarecomp_target_link_host_stack(${TARGET} PRIVATE 268435456)
 endfunction()
 
 # ─────────────────────────────────────────────────────────────────────
