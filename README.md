@@ -138,12 +138,10 @@ emitter gaps that close over time. Self-improvement is on by default; set
 toolchain (`gcc`/`g++`), CMake 3.16+, Ninja, and SDL2 (mingw64 package). Builds
 are invoked from PowerShell with the mingw64 toolchain on `PATH`.
 
-**1. Clone this repo next to `gbarecomp`** (the game repo builds against the
-sibling engine checkout on `main`):
+**1. Clone with the pinned engine and UI:**
 
 ```
-git clone https://github.com/mstan/gbarecomp.git
-git clone https://github.com/mstan/FireRedLeafGreenRecomp.git
+git clone --recursive https://github.com/mstan/FireRedLeafGreenRecomp.git
 cd FireRedLeafGreenRecomp
 ```
 
@@ -151,20 +149,21 @@ cd FireRedLeafGreenRecomp
 `variants/leafgreen/roms/leafgreen_usa.gba` (SHA-1s above). ROMs are gitignored
 and never committed.
 
-**3. Recompile + build.** The committed `variants/*/symbols/*.toml` are the
-importer output, so you can regenerate the C and build directly:
+**3. Recompile + build.** The shared builder uses the committed variant
+symbol metadata, generates code in the build tree, and builds the quick HLE
+profile:
 
-```
-# from PowerShell, mingw64 on PATH
-gba_recompile --rom variants/firered/roms/firered_usa.gba \
-              --config variants/firered/symbols/firered.toml \
-              --out variants/firered/generated
-cmake -S . -B build -G Ninja
-cmake --build build --target FireRedRecomp
+```powershell
+python gbarecomp/tools/consumer_build.py --project-root . `
+  --variant firered --rom variants/firered/roms/firered_usa.gba `
+  --bios path/to/gba_bios.bin --build-dir build-firered --profile quick
 ```
 
-(`gba_recompile` is built from the `gbarecomp` checkout; see that repo's README.)
-The recompiled translation unit is large — expect a multi-minute compile.
+For the other cartridge, replace `firered` with `leafgreen`. Each variant
+has its own generated corpus and native executable. To package a release, use a
+separate build directory and select `--profile release --package --version X.Y.Z`
+(replace `X.Y.Z` with the intended version). The shared guard rejects quick, LLE
+or diagnostics-enabled packaging inputs.
 
 ## License
 

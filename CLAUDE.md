@@ -33,7 +33,7 @@ driven, including the BIOS.** See `../gbarecomp/PRINCIPLES.md`:
 ## Game-specific rules
 
 1. **The decomp is a reference, not an oracle.** `pret/pokefirered` is
-   imported through `tools/import_pokefirered_symbols/` and only its
+   imported through `tools/decomp/import-symbols.sh` and only its
    symbol names, function boundaries, asset labels, and ROM-layout
    annotations enter this project. The decomp's C source, its build
    output, its toolchain — none of these may be linked, copied, or used
