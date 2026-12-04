@@ -1,0 +1,36 @@
+{
+  "version": "0.0.9",
+  "name": "Pok\u00e9mon FireRed and LeafGreen",
+  "target": "FireRedRecomp",
+  "repository": "mstan/FireRedLeafGreenRecomp",
+  "default_variant": "firered",
+  "package": null,
+  "docs": null,
+  "launcher": null,
+  "artwork": null,
+  "variants": {
+    "firered": {
+      "config": "variants/firered/game.toml",
+      "generated": "generated",
+      "rom_sha1": "41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc",
+      "target": "FireRedRecomp",
+      "config_overlays": [
+        "variants/firered/symbols/BPRE_symbols.toml"
+      ],
+      "symbols": "variants/firered/symbols/imported_symbols.tsv",
+      "data_symbols": "variants/firered/symbols/imported_data_symbols.tsv"
+    },
+    "leafgreen": {
+      "config": "variants/leafgreen/game.toml",
+      "generated": "generated",
+      "rom_sha1": "574fa542ffebb14be69902d1d36f1ec0a4afd71e",
+      "target": "LeafGreenRecomp",
+      "config_overlays": [
+        "variants/leafgreen/symbols/BPGE_symbols.toml",
+        "variants/leafgreen/symbols/BPGE_reviewed_seeds.toml"
+      ],
+      "symbols": "variants/leafgreen/symbols/imported_symbols.tsv",
+      "data_symbols": "variants/leafgreen/symbols/imported_data_symbols.tsv"
+    }
+  }
+}

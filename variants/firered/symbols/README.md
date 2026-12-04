@@ -1,7 +1,7 @@
 # symbols/
 
 Imported symbol map for Pokémon FireRed (USA v1.0). Files here are
-produced by `tools/import_pokefirered_symbols/`; do not hand-edit unless
+produced by `gbarecomp/tools/symbol_import/import_decomp_symbols.py`; do not hand-edit unless
 explicitly adding a symbol the decomp doesn't have.
 
 | File                          | What it is                                          |
