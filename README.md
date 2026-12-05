@@ -38,10 +38,6 @@ per game). Their Gen3 siblings live in
 
 ## Screenshots
 
-| Pokémon FireRed | Pokémon LeafGreen |
-|---|---|
-| ![Pokémon FireRed — title screen, native recompiled build](docs/screenshots/firered.png) | ![Pokémon LeafGreen — title screen, native recompiled build](docs/screenshots/leafgreen.png) |
-
 *Native recompiled builds (no emulator), captured running the original ROMs.*
 
 ---
@@ -76,10 +72,10 @@ redistributed**; you supply your own legally-dumped copy.
 
 ## Variants
 
-| Target            | Game                | ROM (USA)   | SHA-1                                      | Debug port |
-|-------------------|---------------------|-------------|-------------------------------------------|------------|
-| `FireRedRecomp`   | Pokémon FireRed     | v1.0 (rev0) | `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc` | 19852      |
-| `LeafGreenRecomp` | Pokémon LeafGreen   | v1.0 (rev0) | `574fa542ffebb14be69902d1d36f1ec0a4afd71e` | 19862      |
+| Target            | Game                | ROM (USA)   | SHA-1                                      |
+|-------------------|---------------------|-------------|-------------------------------------------|
+| `FireRedRecomp`   | Pokémon FireRed     | v1.0 (rev0) | `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc` |
+| `LeafGreenRecomp` | Pokémon LeafGreen   | v1.0 (rev0) | `574fa542ffebb14be69902d1d36f1ec0a4afd71e` |
 
 The runtime **refuses to launch on an unrecognized ROM** — the SHA-1 must match.
 
@@ -95,21 +91,23 @@ The runtime **refuses to launch on an unrecognized ROM** — the SHA-1 must matc
 
 ## Controls
 
-Both games support Emerald-style adaptive overworld rendering. In **Mods**,
-enable **Adaptive Overworld**, choose **Fit to screen**, and apply. Resizing
+Both games support Emerald-style adaptive overworld rendering. **Adaptive
+Overworld** is enabled by default with **Fit to screen**; change it or turn it
+off in **Mods** (16:9, 21:9 and 32:9 are also available). Resizing
 reveals more scenery and NPCs horizontally or vertically at the original
 pixel scale. Field menus follow the viewport edges; battles and full-screen
 interfaces stay centered. Distant NPCs use idle poses with native AI and
 interaction ranges. This optional feature targets the USA rev0 ROMs listed
-above. See the engine's [renderer notes](gbarecomp/docs/GEN3_ADAPTIVE_VIEW.md).
+above. See the engine's [renderer notes](https://github.com/mstan/gbarecomp/blob/main/docs/GEN3_ADAPTIVE_VIEW.md).
 
 | GBA button | Keyboard      |
 |------------|---------------|
 | D-Pad      | Arrow keys    |
-| A          | Z             |
-| B          | X             |
+| A          | X             |
+| B          | Z             |
+| L / R      | C / V         |
 | Start      | Enter         |
-| Select     | Backspace     |
+| Select     | Right Shift   |
 
 Save states: **Shift+F1–F9** save to a slot, **F1–F9** load it.
 
